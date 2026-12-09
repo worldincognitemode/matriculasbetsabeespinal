@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrícula 2027 · Institución Educativa Betsabé Espinal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--ink:#141c38;--acc:#1d4ed8;--acc2:#0ea5e9}
+body{
+  min-height:100vh;
+  margin:0;
+  color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  background-color:#eef2ff;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(29, 78, 216, 0.16) 0px, transparent 52%),
+    radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
+    radial-gradient(at 50% 95%, rgba(99, 102, 241, 0.14) 0px, transparent 55%),
+    linear-gradient(160deg, #f8faff 0%, #e9eefc 55%, #e2e8f8 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:940px;margin:0 auto;padding:28px 16px 60px}
+h1,h2{font-family:Georgia,serif;font-weight:700;color:var(--ink)}
+.hero-banner{
+  background:linear-gradient(125deg, #13224a 0%, #1d4ed8 62%, #0284c7 100%);
+  color:#fff;
+  border-radius:20px;
+  padding:22px 24px;
+  box-shadow:0 14px 32px -12px rgba(19, 34, 74, 0.35);
+}
+.hero-banner .text-sub{color:rgba(255,255,255,0.85)}
+.modern-card{
+  background:rgba(255,255,255,0.94);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.8);
+  border-radius:18px;
+  box-shadow:0 10px 28px -10px rgba(20, 28, 56, 0.12);
+}
+.form-control{
+  background-color:#f8faff;
+  border-color:#cbd5e1;
+  border-radius:10px;
+}
+.form-control:focus{
+  background-color:#fff;
+  border-color:var(--acc);
+  box-shadow:0 0 0 0.2rem rgba(29,78,216,0.16);
+}
+.doc-box{margin:10px 0 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8faff;padding:12px 14px}
+.doc-box summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.doc-sheet{background:#fff;color:#111;border:1px solid #bbb;border-radius:8px;padding:20px;margin-top:12px;font-family:"Times New Roman",serif;font-size:14px;line-height:1.6}
+.doc-sheet h3{text-align:center;margin:0 0 4px;font-size:1.08rem;font-weight:700}
+.doc-sheet .c{text-align:center;font-size:.85rem;color:#333;margin-bottom:10px}
+.doc-sheet .sec{font-weight:700;border-bottom:1px solid #999;margin:12px 0 6px;padding-bottom:2px}
+.doc-sheet ol,.doc-sheet ul{margin:6px 0;padding-left:22px}
+.doc-sheet li{margin-bottom:5px}
+.inline-inp{display:inline-block;width:auto;min-width:125px;padding:2px 6px;border:0;border-bottom:1px solid #333;border-radius:0;background:#fffef2;font-family:"Times New Roman",serif;font-size:13.5px}
+.upload-mini{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px dashed #60a5fa}
+.sheet{background:#fff;color:#111;border:1px solid #bbb;border-radius:8px;padding:22px;font-family:"Times New Roman",serif;font-size:14px;line-height:1.65}
+.sheet h3{text-align:center;margin:0 0 4px;font-weight:700}
+.sheet .c{text-align:center;font-size:.85rem;margin-bottom:12px;color:#333}
+.sheet .sec{font-weight:700;border-bottom:1px solid #999;margin:12px 0 6px;padding-bottom:2px}
+.sheet .f{font-family:"Courier New",monospace;font-weight:700;color:#0a2a8a;border-bottom:1px solid #444;padding:0 4px}
+.sheet .sign{margin-top:24px;border-top:1px solid #444;width:280px;font-size:.85rem}
+.sheet .firma-img{max-width:260px;max-height:130px;border:1px solid #ccc;border-radius:6px;margin-top:6px;display:block}
+.canvas-wrap{border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:12px;margin-top:8px}
+canvas#firmaPad{width:100%;max-width:520px;height:150px;border:1px dashed #64748b;border-radius:8px;background:#fff;touch-action:none;display:block}
+@media print{
+  body{background:#fff!important;margin:0}
+  .wrap{max-width:100%;padding:0}
+  .noprint{display:none!important}
+  .modern-card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .sheet{border:0;padding:12px 18px;margin-top:0;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+{% set fmt = registro.formatos if registro and registro.formatos else {} %}
+<main class="wrap">
+  <div class="hero-banner noprint mb-4">
+    <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+      <div>
+        <span class="badge text-bg-light text-primary fw-bold mb-2">Institución Educativa Betsabé Espinal</span>
+        <h1 class="h2 mb-1 text-white">Sistema de Matrículas · 2027</h1>
+      </div>
+      <a href="{{ url_for('admin') }}" class="btn btn-light btn-sm fw-semibold text-primary">Acceso administrador</a>
+    </div>
+    <p class="text-sub mb-0 mt-1">Diligencia, marca y firma en línea sin imprimir, adjunta tus soportes y envía tu matrícula.</p>
+  </div>
+
+  {% if not registro %}
+  <div class="card modern-card p-4">
+    <h2 class="h4 mb-1">Consulta de matrícula</h2>
+    <p class="text-secondary small mb-3">Ingresa la tarjeta de identidad del estudiante y la fecha de nacimiento del acudiente.</p>
+    {% if error %}
+      <div class="alert alert-danger py-2">{{ error }}</div>
+    {% endif %}
+    <form method="POST" action="{{ url_for('index') }}">
+      <div class="row g-3">
+        <div class="col-12">
+          <label for="tarjeta" class="form-label fw-semibold">Tarjeta de identidad del estudiante</label>
+          <input id="tarjeta" name="tarjeta" type="text" inputmode="numeric" class="form-control" placeholder="Ej. 1063788183" required>
+        </div>
+        <div class="col-12">
+          <label for="fecha_nac_acudiente" class="form-label fw-semibold">Fecha de nacimiento del acudiente</label>
+          <input id="fecha_nac_acudiente" name="fecha_nac_acudiente" type="date" class="form-control" required>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end mt-4">
+        <button type="submit" class="btn btn-primary px-4 fw-semibold">Consultar matrícula</button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+
+    {% if error %}
+      <div class="alert alert-danger noprint">{{ error }}</div>
+    {% endif %}
+
+    {% if guardada %}
+    <div class="alert alert-success noprint fw-semibold">
+      {{ mensaje_guardado or "Matrícula enviada a secretaría de la institución Betsabé Espinal, pronto a revisar por secretaría." }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('guardar') }}" enctype="multipart/form-data">
+      <input type="hidden" name="tarjeta" value="{{ registro.tarjeta }}">
+      <input type="hidden" name="fecha_nac_acudiente" value="{{ registro.fecha_nac_acudiente }}">
+      <input type="hidden" id="firma_canvas" name="firma_canvas" value="{{ registro.firma_canvas or '' }}">
+
+      <div class="card modern-card p-4 mb-4 noprint">
+        <h2 class="h5 mb-3">1. Datos del estudiante y acudiente</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nombre_estudiante" class="form-label">Nombre completo del estudiante</label>
+            <input id="nombre_estudiante" name="nombre_estudiante" type="text" class="form-control" value="{{ registro.nombre_estudiante or '' }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Documento / Tarjeta del estudiante</label>
+            <input type="text" class="form-control bg-light" value="{{ registro.tarjeta }}" readonly>
+          </div>
+          <div class="col-md-6">
+            <label for="acudiente" class="form-label">Nombre del acudiente / padre</label>
+            <input id="acudiente" name="acudiente" type="text" class="form-control" value="{{ registro.acudiente or '' }}" required>
+          </div>
+          <div class="col-md-6">
+            <label for="cedula_acudiente" class="form-label">Cédula de ciudadanía del acudiente / padre</label>
+            <input id="cedula_acudiente" name="cedula_acudiente" type="text" inputmode="numeric" class="form-control" placeholder="Ej. 1038437582" value="{{ registro.cedula_acudiente or '' }}" required>
+          </div>
+          <div class="col-md-6">
+            <label for="grado_2027" class="form-label">Grado que cursará en 2027</label>
+            <input id="grado_2027" name="grado_2027" type="text" class="form-control" placeholder="Ej. 6°, 8°, 10°" value="{{ fmt.get('grado_2027', '') }}">
+          </div>
+          <div class="col-md-6">
+            <label for="grupo_2027" class="form-label">Grupo / Jornada</label>
+            <input id="grupo_2027" name="grupo_2027" type="text" class="form-control" placeholder="Ej. Mañana / Tarde / Única" value="{{ fmt.get('grupo_2027', '') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="card modern-card p-4 mb-4 noprint">
+        <h2 class="h5 mb-3">2. Formatos oficiales editables, autorizaciones y soportes</h2>
+
+        <fieldset class="border rounded-3 p-3 mb-4 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">Compromiso – Padres de familia (Institución Educativa Betsabé Espinal)</legend>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="compromiso" id="comp_si" value="si" {% if registro.compromiso in ['si', 'sí', 'Aceptado', 'aceptado'] %}checked{% endif %} required>
+            <label class="form-check-label" for="comp_si">Acepto el compromiso – Padres de familia</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="compromiso" id="comp_no" value="no" {% if registro.compromiso in ['no', 'No aceptado', 'no aceptado'] %}checked{% endif %}>
+            <label class="form-check-label" for="comp_no">No acepto el compromiso – Padres de familia</label>
+          </div>
+
+          <details class="doc-box" open>
+            <summary>Ver formato completo editable: COMPROMISO - PADRES DE FAMILIA</summary>
+            <div class="doc-sheet">
+              <h3>INSTITUCION EDUCATIVA BETSABÉ ESPINAL</h3>
+              <div class="c">BELLO ANTIOQUIA - NIT:901002053-8-DANE 105088800016 · "UN MUNDO POR CONSTRUIR" · MUNICIPIO DE BELLO</div>
+              <h3 class="mt-2">COMPROMISO - PADRES DE FAMILIA</h3>
+              <p>FECHA: <input type="text" class="inline-inp" name="fecha_diligenciamiento" value="{{ fmt.get('fecha_diligenciamiento', '') }}" placeholder="Día / Mes / Año"></p>
+              <p>La educación es un proceso de corresponsabilidad entre el Estado, la familia y la sociedad, orientado a la formación integral de niños, niñas y adolescentes. En este sentido, la Institución Educativa Betsabé Espinal invita a las familias a continuar siendo parte activa de esta misión, asumiendo el compromiso de acompañar con responsabilidad, coherencia y amor el proceso educativo de sus hijos e hijas, en el marco del Proyecto Educativo Institucional, fundamentado en las relaciones de alteridad, respeto y convivencia.</p>
+              <p>Yo <input type="text" class="inline-inp" data-mirror="acudiente" value="{{ registro.acudiente or '' }}" placeholder="Nombre acudiente"> identificado con CC <input type="text" class="inline-inp" data-mirror="cedula_acudiente" value="{{ registro.cedula_acudiente or '' }}" placeholder="Cédula"> en calidad de representante legal de <input type="text" class="inline-inp" data-mirror="nombre_estudiante" value="{{ registro.nombre_estudiante or '' }}" placeholder="Nombre estudiante"> del grado: <input type="text" class="inline-inp" data-mirror="grado_2027" value="{{ fmt.get('grado_2027', '') }}" placeholder="Grado"> me comprometo a:</p>
+              <ol>
+                <li>Conocer, respetar y aplicar el Sistema Institucional de Evaluación y Promoción de los Estudiantes (SIEPE) y el Pacto para la Convivencia y el Aprendizaje, acatando el debido proceso tanto en lo académico como en lo convivencial.</li>
+                <li>Cumplir y promover los tres criterios del Pacto para la Convivencia y el Aprendizaje: cuidado de sí mismo, cuidado del otro y cuidado del entorno.</li>
+                <li>Velar porque mi hijo(a):
+                  <ul>
+                    <li>Use adecuadamente el uniforme oficial (educación física, tenis negros, medias oscuras y buzo institucional).</li>
+                    <li>Mantenga buena presentación personal y hábitos de higiene.</li>
+                  </ul>
+                </li>
+                <li>Cumplir con los horarios de ingreso y salida, reconociendo que la puntualidad favorece la formación en responsabilidad y el normal desarrollo académico.</li>
+                <li>Acudir de manera puntual a recoger a los estudiantes de preescolar, 1.0, 2.º y 3.°, comprendiendo que la responsabilidad de los docentes culmina al finalizar la jornada escolar.</li>
+                <li>Garantizar la asistencia regular a clases, sin superar el 10% de inasistencias injustificadas, entendiendo que ello puede generar la reprobación del grado.</li>
+                <li>Presentar las excusas válidas y justificadas ante ausencias o retrasos, y evitar programar viajes o eventos personales durante las evaluaciones institucionales. Las excusas deben ser en el cuaderno de comuniquemos y/o agenda institucional</li>
+                <li>Proveer los materiales y útiles escolares necesarios para el desarrollo de las clases y verificar que el estudiante los lleve diariamente.</li>
+                <li>Acompañar con compromiso el proceso académico y formativo, revisando tareas y comunicaciones, y participando activamente en las jornadas de atención a padres.</li>
+                <li>Brindar apoyo oportuno a los estudiantes con necesidades educativas especiales, aportando los diagnósticos o seguimientos emitidos por la EPS o el especialista dentro de los tiempos establecidos.</li>
+                <li>Supervisar que el estudiante no lleve objetos de valor, dispositivos electrónicos ni elementos peligrosos o prohibidos, teniendo en cuenta que la institución no se hace responsable por su pérdida o daño. También, verificar que no porte entre sus pertenencias sustancias psicoactivas, cigarrillos electrónicos (vaper) u otros elementos perjudiciales para la salud, ni los consuma dentro de la institución educativa.</li>
+                <li>Responder por los daños materiales ocasionados por mi hijo(a) dentro o fuera del colegio, cuando porte el uniforme institucional.</li>
+                <li>Mantener el buen trato y la comunicación respetuosa con todos los miembros de la comunidad educativa, haciendo uso del conducto regular para la solución de conflictos.</li>
+                <li>Asistir puntualmente a las reuniones, citaciones y actividades escolares, demostrando así compromiso con el proceso educativo y formativo del estudiante.</li>
+                <li>Promover en mi hijo(a) la responsabilidad, el respeto, la disciplina y la convivencia pacífica, valores fundamentales de nuestra comunidad educativa.</li>
+              </ol>
+              <p>Como constancia de mi compromiso con la Institución Educativa Betsabé Espinal, firmo el presente documento: FIRMA PADRE DE FAMILIA Y/O REPRESENTANTE · FECHA: <input type="text" class="inline-inp" name="fecha_firma_compromiso" value="{{ fmt.get('fecha_firma_compromiso', '') }}" placeholder="Fecha"></p>
+              <div class="c">Dirección: Avenida 33 N° 59 53 - Correo electrónico: iebetsabespinal@yahoo.com · Bello - Antioquia</div>
+              <div class="upload-mini">
+                <label for="archivo_compromiso" class="form-label small fw-semibold mb-1">Subir foto o archivo del Compromiso (PNG, JPG, JPEG, WEBP o PDF)</label>
+                <input id="archivo_compromiso" name="archivo_compromiso" type="file" accept="image/*,.pdf" class="form-control form-control-sm">
+                {% if registro.archivo_compromiso %}<div class="form-text">Archivo guardado: <strong>{{ registro.archivo_compromiso }}</strong></div>{% endif %}
+              </div>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset class="border rounded-3 p-3 mb-4 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">Caracterización de cobertura PAE · Vigencia 2027 (Código: F-GDO-09 · Versión: 20)</legend>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="pae" id="pae_si" value="si" {% if registro.pae in ['si', 'sí', 'Sí', 'Si'] %}checked{% endif %} required>
+            <label class="form-check-label" for="pae_si">SÍ ACEPTO la participación del estudiante en el PAE, en caso de que le sea asignado un cupo, y el suministro de la alimentación correspondiente a la modalidad y al complemento definidos para su atención.</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="pae" id="pae_no" value="no" {% if registro.pae in ['no', 'No'] %}checked{% endif %}>
+            <label class="form-check-label" for="pae_no">NO ACEPTO la participación del estudiante en el PAE durante la vigencia 2027 y manifiesto mi desistimiento voluntario del servicio.</label>
+          </div>
+
+          <details class="doc-box">
+            <summary>Ver formato completo editable: Caracterización de cobertura PAE · Vigencia 2027</summary>
+            <div class="doc-sheet">
+              <h3>ALCALDÍA DE BELLO · ENTIDAD TERRITORIAL CERTIFICADA EN EDUCACIÓN DE BELLO</h3>
+              <div class="c">PROGRAMA DE ALIMENTACIÓN ESCOLAR · Caracterización de cobertura PAE · Vigencia 2027 · Código: F-GDO-09 · Versión: 20</div>
+              <p>Este formato recoge la decisión de la familia sobre la participación del estudiante en el PAE y constituye un insumo para planear la cobertura de 2027.</p>
+              <div class="sec">1 Información del estudiante</div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Institución educativa</label><input type="text" class="form-control form-control-sm" name="ie_pae" value="{{ fmt.get('ie_pae', 'Institución Educativa Betsabé Espinal') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Sede</label><input type="text" class="form-control form-control-sm" name="sede_pae" value="{{ fmt.get('sede_pae', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Nombres y apellidos</label><input type="text" class="form-control form-control-sm" data-mirror="nombre_estudiante" value="{{ registro.nombre_estudiante or '' }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Tipo y número de documento</label><input type="text" class="form-control form-control-sm bg-light" value="{{ registro.tarjeta }}" readonly></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Edad / Fecha de diligenciamiento (día, mes, año)</label><input type="text" class="form-control form-control-sm" name="edad_fecha_pae" value="{{ fmt.get('edad_fecha_pae', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Grado que cursará en 2027 / Grupo / Jornada (Mañana, Tarde, Única)</label><input type="text" class="form-control form-control-sm" name="jornada_pae" value="{{ fmt.get('jornada_pae', '') }}"></div>
+              </div>
+              <div class="sec">2 Información del padre madre o acudiente</div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Nombres y apellidos</label><input type="text" class="form-control form-control-sm" data-mirror="acudiente" value="{{ registro.acudiente or '' }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Documento de identidad</label><input type="text" class="form-control form-control-sm" data-mirror="cedula_acudiente" value="{{ registro.cedula_acudiente or '' }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Parentesco</label><input type="text" class="form-control form-control-sm" name="parentesco_acudiente" value="{{ fmt.get('parentesco_acudiente', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Teléfono</label><input type="tel" class="form-control form-control-sm" name="telefono_acudiente" value="{{ fmt.get('telefono_acudiente', '') }}"></div>
+              </div>
+              <div class="sec">3 Decisión sobre la participación en el PAE</div>
+              <p>Luego de conocer las características del programa, manifiesto libremente mi decisión respecto de la participación del estudiante durante la vigencia 2027. Marque únicamente una opción (arriba). Declaro que esta decisión es voluntaria y no obedece a presiones de terceros. Si posteriormente solicito la participación del estudiante, presentaré la solicitud ante la institución educativa para su evaluación, según los criterios de atención y la disponibilidad de cupos.</p>
+              <div class="mb-2"><label class="form-label small mb-1">Si seleccionó NO ACEPTO, indique el motivo</label><input type="text" class="form-control form-control-sm" name="motivo_no_pae" value="{{ fmt.get('motivo_no_pae', '') }}"></div>
+              <div class="sec">4 Compromisos familiares en caso de aceptación</div>
+              <p>Si el estudiante recibe un cupo, como padre, madre o acudiente me comprometo a:</p>
+              <ol>
+                <li>Promover la asistencia y el consumo habitual de los alimentos suministrados durante la jornada escolar.</li>
+                <li>Fomentar una alimentación variada y la aceptación de las preparaciones del ciclo de menús, respetando las condiciones de salud debidamente informadas.</li>
+                <li>Orientar al estudiante sobre el aprovechamiento de los alimentos y la prevención del desperdicio.</li>
+                <li>Promover el cumplimiento de los horarios del servicio, las prácticas de higiene y las normas de convivencia en el comedor escolar.</li>
+                <li>Informar oportunamente las ausencias prolongadas, los cambios de institución o jornada y las novedades que afecten la utilización del servicio.</li>
+                <li>Comunicar a la institución las dificultades de aceptación o consumo para facilitar el acompañamiento y el seguimiento.</li>
+                <li>Participar en las actividades de orientación y educación alimentaria convocadas por la institución educativa o el equipo PAE.</li>
+              </ol>
+              <div class="sec">5 Condiciones para la asignación de cupos</div>
+              <p>El diligenciamiento y la firma del presente formato no garantizan la asignación automática de un cupo en el Programa de Alimentación Escolar -PAE-. La atención estará sujeta al número de cupos que el municipio de Bello determine para la vigencia correspondiente, de acuerdo con los recursos disponibles para la operación del programa. En consecuencia, la asignación se realizará conforme a los criterios de focalización y priorización establecidos en la normatividad vigente, hasta completar la cobertura disponible.</p>
+              <div class="sec">6 Declaración y firma</div>
+              <p>Declaro que la información registrada es veraz, que comprendí las opciones de participación y las condiciones de asignación de cupos, y que la decisión marcada corresponde a mi voluntad.</p>
+              <div class="sec">7 Uso exclusivo de la institución educativa</div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Fecha de recepción</label><input type="text" class="form-control form-control-sm" name="fecha_recepcion_pae" value="{{ fmt.get('fecha_recepcion_pae', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Nombre y cargo de quien recibe / Decisión registrada (Aceptación / Desistimiento) / Observaciones</label><input type="text" class="form-control form-control-sm" name="obs_pae" value="{{ fmt.get('obs_pae', '') }}"></div>
+              </div>
+              <div class="upload-mini">
+                <label for="archivo_pae" class="form-label small fw-semibold mb-1">Subir foto o archivo del formato PAE (PNG, JPG, JPEG, WEBP o PDF)</label>
+                <input id="archivo_pae" name="archivo_pae" type="file" accept="image/*,.pdf" class="form-control form-control-sm">
+                {% if registro.archivo_pae %}<div class="form-text">Archivo guardado: <strong>{{ registro.archivo_pae }}</strong></div>{% endif %}
+              </div>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset class="border rounded-3 p-3 mb-4 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">Autorización de uso de imagen de video y fotografía · 2027</legend>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="autorizacion_imagen" id="img_si" value="si" {% if registro.autorizacion_imagen in ['si', 'sí', 'Sí', 'Si'] %}checked{% endif %} required>
+            <label class="form-check-label" for="img_si">Sí autorizo el uso y tratamiento de imagen de video y fotografía</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="autorizacion_imagen" id="img_no" value="no" {% if registro.autorizacion_imagen in ['no', 'No'] %}checked{% endif %}>
+            <label class="form-check-label" for="img_no">No autorizo el uso y tratamiento de imagen de video y fotografía</label>
+          </div>
+
+          <details class="doc-box">
+            <summary>Ver formato completo editable: AUTORIZACIÓN DE USO DE IMAGEN DE VIDEO Y FOTOGRAFÍA</summary>
+            <div class="doc-sheet">
+              <h3>Institución Educativa Betsabé Espinal · Un Mundo Por Construir</h3>
+              <div class="c">AUTORIZACIÓN DE USO DE IMAGEN DE VIDEO Y FOTOGRAFÍA · info@iebetsabeespinal.edu.co · www.iebetsabeespinal.edu.co · Avenida 33 N° 59 53, Bello - Antioquia · (305) 3079299</div>
+              <p>Yo, <input type="text" class="inline-inp" data-mirror="acudiente" value="{{ registro.acudiente or '' }}" placeholder="Nombre padre/acudiente"> de <input type="text" class="inline-inp" name="lugar_imagen" value="{{ fmt.get('lugar_imagen', '') }}" placeholder="Lugar"> con documento de identidad No. <input type="text" class="inline-inp" data-mirror="cedula_acudiente" value="{{ registro.cedula_acudiente or '' }}" placeholder="Identificación"> mediante el presente formato autorizo a la Institución Educativa Betsabé Espinal y a la Secreatria de Educación del municipio de Bello, para que haga el uso y tratamiento de los derechos de imagen del estudiante <input type="text" class="inline-inp" data-mirror="nombre_estudiante" value="{{ registro.nombre_estudiante or '' }}" placeholder="Nombre estudiante"> identificado con documento <input type="text" class="inline-inp bg-light" value="{{ registro.tarjeta }}" readonly> para incluirlos en fotografías y producciones audiovisuales (videos); así como de los Derechos de Autor; los Derechos Conexos y en general todos aquellos derechos de propiedad intelectual que tengan que ver con el derecho de imagen.</p>
+              <p>Esta autorización se regirá por las normas legales aplicables y en particular por las siguientes:</p>
+              <ul>
+                <li>Las fotografías o videos que se tomen en los escenarios de la IE, podrán ser utilizados única y exclusivamente con fines educativos e informativos en diferentes escenarios y plataformas educativas de la Institución Educativa Betsabé Espinal y la Secretaría de Educación del municipio de Bello.</li>
+                <li>Las fotografías o videos, son sin ánimo de lucro y en ningún momento serán utilizados para objetivos distintos. La Institución Educativa Betsabé Espinal y la Secretaría de Educación del municipio de Bello, quedan exentos de cualquier responsabilidad que se pueda derivar de la presente actividad con la firma de la autorización.</li>
+                <li>La presente autorización no tiene ámbito geográfico determinado, por lo que las imágenes en las que aparezca podrán ser visualizadas en el territorio del mundo, así mismo, tampoco tiene ningún límite de tiempo para su concesión, por lo que mi autorización se considera concedida por un plazo de tiempo ilimitado.</li>
+                <li>Renuncio a todo derecho de inspeccionar o aprobar las secuencias de imágenes o fotografías, tanto como el uso que se haga de las mismas, sin derecho de recibir pago de regalía o cualquier otro pago, de las secuencias de video grabadas, imágenes o fotografías.</li>
+                <li>Autorizo a la Alcaldía de Bello, Antioquia, para realizar la captación, reproducción, uso y divulgación de fotografías, videos y grabaciones de voz en los que participe el niño, niña o adolescente, exclusivamente con fines informativos, educativos, institucionales y de divulgación de la gestión pública y de las actividades desarrolladas en articulación con la entidad. Este material podrá difundirse en medios impresos y digitales, plataformas, redes sociales y demás canales oficiales de comunicación de la Alcaldía de Bello. Su utilización no tendrá ningún uso comercial y podrá realizarse directamente por la entidad o a través de terceros autorizados para apoyar dichas actividades, bajo las condiciones aplicables de protección de datos personales y respeto por los derechos del menor.</li>
+              </ul>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Nombre del padre de familia</label><input type="text" class="form-control form-control-sm" data-mirror="acudiente" value="{{ registro.acudiente or '' }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Número de identificación: C.C / Numero de contacto</label><input type="text" class="form-control form-control-sm" name="contacto_imagen" value="{{ fmt.get('contacto_imagen', '') }}"></div>
+              </div>
+              <div class="upload-mini">
+                <label for="archivo_imagen" class="form-label small fw-semibold mb-1">Subir foto o archivo de Autorización de Imagen (PNG, JPG, JPEG, WEBP o PDF)</label>
+                <input id="archivo_imagen" name="archivo_imagen" type="file" accept="image/*,.pdf" class="form-control form-control-sm">
+                {% if registro.archivo_imagen %}<div class="form-text">Archivo guardado: <strong>{{ registro.archivo_imagen }}</strong></div>{% endif %}
+              </div>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset class="border rounded-3 p-3 mb-4 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">Certificado de EPS (Seguridad social / Afiliación activa)</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="eps_nombre" class="form-label">EPS / Estado de afiliación / IPS / Categoría</label>
+              <input id="eps_nombre" name="eps_nombre" type="text" class="form-control" placeholder="Ej. Nueva EPS · ACTIVO · Categoría A" value="{{ fmt.get('eps_nombre', '') }}">
+            </div>
+            <div class="col-md-6">
+              <label for="archivo_eps" class="form-label">Subir foto o archivo del Certificado de EPS (PNG, JPG, JPEG, WEBP o PDF)</label>
+              <input id="archivo_eps" name="archivo_eps" type="file" accept="image/*,.pdf" class="form-control">
+              {% if registro.archivo_eps %}<div class="form-text">Certificado EPS guardado: <strong>{{ registro.archivo_eps }}</strong></div>{% endif %}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="border rounded-3 p-3 mb-4 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">SIMPADE-2027 y Formato de Inscripción para el Año 2027</legend>
+          <details class="doc-box">
+            <summary>Ver formato completo editable: SIMPADE-2027 y Formato de Inscripción 2027</summary>
+            <div class="doc-sheet">
+              <h3>MUNICIPIO DE BELLO · INSTITUCIÓN EDUCATIVA BETSABÉ ESPINAL</h3>
+              <div class="c">DANE: 105088800016 · NIT: 901002053-8 · Resolución Municipal 201600003192 del 26 Julio de 2016 · Bello, Ciudad de Progreso · Alcaldía · Avenida 33 No 59 53 - Niquia Terranova</div>
+              <div class="c"><strong>SIMPADE-2027</strong> · SISTEMA DE INFORMACIÓN PARA EL MONITOREO LA PREVENCIÓN Y EL ANÁLISIS DE LA DESERCIÓN ESCOLAR · FORMATO DE INSCRIPCIÓN PARA EL AÑO 2027</div>
+              <p>Antes de iniciar su diligenciamiento, lea cuidadosamente. Escribir solo con tinta negra y letra legible (no diligenciar con lápiz). Favor responder esta encuesta que es enviada por el ministerio de educación.</p>
+
+              <div class="sec">1. DATOS BÁSICOS E INFORMACIÓN INDIVIDUAL DEL ESTUDIANTE</div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Nombre Estudiante (Primer/segundo nombre y apellidos)</label><input type="text" class="form-control form-control-sm" data-mirror="nombre_estudiante" value="{{ registro.nombre_estudiante or '' }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Documento de identidad (TI / RC / CC / PPT / CE / Pasaporte) y Número</label><input type="text" class="form-control form-control-sm bg-light" value="{{ registro.tarjeta }}" readonly></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Grado / Grupo / Fecha de Nacimiento (Día, Mes, Año) / Lugar expedición</label><input type="text" class="form-control form-control-sm" name="datos_basicos_1" value="{{ fmt.get('datos_basicos_1', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">País / Mpio. / Depto. / Sexo (M/F) / Tipo de sangre (A+, -A, AB+, -AB, B+, -B, O+, -O)</label><input type="text" class="form-control form-control-sm" name="tipo_sangre" value="{{ fmt.get('tipo_sangre', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Dirección de residencia / Barrio / Sector / Teléfono fijo / Municipio / Celular acudiente</label><input type="text" class="form-control form-control-sm" name="direccion_residencia" value="{{ fmt.get('direccion_residencia', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">NIQUIA (Sí/No) / Estrato (1, 2, 3, 4) / Sisbén (A, B, C, D, NO) / EPS / Desplazado / Otro municipio / Sector privado</label><input type="text" class="form-control form-control-sm" name="estrato" value="{{ fmt.get('estrato', '') }}"></div>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="svs" name="simpade_vive_solo" value="SI" {% if fmt.get('simpade_vive_solo') == 'SI' %}checked{% endif %}><label class="form-check-label small" for="svs">¿El estudiante vive solo? (SI/NO)</label></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="semb" name="simpade_embarazo" value="SI" {% if fmt.get('simpade_embarazo') == 'SI' %}checked{% endif %}><label class="form-check-label small" for="semb">Embarazo adolescente (SI/NO)</label></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="stra" name="simpade_trabajo" value="SI" {% if fmt.get('simpade_trabajo') == 'SI' %}checked{% endif %}><label class="form-check-label small" for="stra">Trabajo remunerado o no remunerado (SI/NO)</label></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="smat" name="simpade_maternidad_paternidad" value="SI" {% if fmt.get('simpade_maternidad_paternidad') == 'SI' %}checked{% endif %}><label class="form-check-label small" for="smat">Maternidad o paternidad a temprana edad (SI/NO)</label></div>
+                </div>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">¿Víctima de discriminación, agresiones físicas/verbales/sexuales (entorno educativo, familiar o LGTI)? SI / NO</label><input type="text" class="form-control form-control-sm" name="victima_discriminacion" value="{{ fmt.get('victima_discriminacion', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Víctima de discriminación por: Discapacidad, Ritmo de aprendizaje, Apariencia física, Religión, Otras / ¿Qué desea estudiar?</label><input type="text" class="form-control form-control-sm" name="desea_estudiar" value="{{ fmt.get('desea_estudiar', '') }}"></div>
+              </div>
+
+              <div class="sec">2. INFORMACIÓN FAMILIAR, CARACTERÍSTICAS DE VIVIENDA Y TRAYECTORIA ESCOLAR</div>
+              <div class="row g-2 mb-2">
+                <div class="col-md-6"><label class="form-label small mb-1">Número de personas en el hogar / Tipo vivienda (Casa, Apartamento, Cuartos, Otro) / Tenencia (Propia, Arriendo, Propia con crédito, usufructo)</label><input type="text" class="form-control form-control-sm" name="tipo_vivienda" value="{{ fmt.get('tipo_vivienda', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Servicios básicos (Agua, Alcantarillado, Gas, Teléfono, Internet, Energía, Recolección de basuras)</label><input type="text" class="form-control form-control-sm" name="servicios_basicos" value="{{ fmt.get('servicios_basicos', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Preescolar (SI/NO, años) / Retirado sin terminar año (SI/NO, meses, abandonos temporales) / Repetido años (SI/NO, veces, repitiendo grado actual SI/NO)</label><input type="text" class="form-control form-control-sm" name="trayectoria_escolar" value="{{ fmt.get('trayectoria_escolar', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Antecedentes disciplinarios (Llamados de atención, Suspensiones, Ambos, No Aplica) / Asistencia año anterior (ALTA >=80%, Media 50-<80%, Baja <50%, No aplica) / NEE o discapacidad diagnosticada (SI/NO, especificar)</label><input type="text" class="form-control form-control-sm" name="nee_discapacidad" value="{{ fmt.get('nee_discapacidad', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Asignaturas no aprobadas Periodo I / No aprobando Periodo II (Ciencias Naturales, Artística, Sociales, Lengua Castellana, Ética, Inglés, Ed. Física, Religión, Matemáticas, Tecnología)</label><input type="text" class="form-control form-control-sm" name="asignaturas_pendientes" value="{{ fmt.get('asignaturas_pendientes', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Estrategias que debería tener el estudiante (Subsidio asistencia, Jornada complementaria, Útiles escolares, Vestuario escolar, Transporte escolar, Alimentación escolar)</label><input type="text" class="form-control form-control-sm" name="estrategias_apoyo" value="{{ fmt.get('estrategias_apoyo', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Plantel grados anteriores (Grado / Institución / Municipio / Año / Oficial o Privado) / Situación académica (Promovido, Repitente, Reiniciaste, Nuevo)</label><input type="text" class="form-control form-control-sm" name="plantel_anterior" value="{{ fmt.get('plantel_anterior', '') }}"></div>
+                <div class="col-md-6"><label class="form-label small mb-1">Padre, Madre y Acudiente (Nombres, Cédula, Profesión/empresa, Celular, Parentesco, Dirección, Teléfono, Correo electrónico, Fecha diligenciamiento Día/Mes/Año)</label><input type="text" class="form-control form-control-sm" name="correo_acudiente" value="{{ fmt.get('correo_acudiente', '') }}"></div>
+              </div>
+
+              <div class="upload-mini">
+                <label for="archivo_simpade" class="form-label small fw-semibold mb-1">Subir foto o archivo de SIMPADE-2027 / Formato de Inscripción 2027 (PNG, JPG, JPEG, WEBP o PDF)</label>
+                <input id="archivo_simpade" name="archivo_simpade" type="file" accept="image/*,.pdf" class="form-control form-control-sm">
+                {% if registro.archivo_simpade %}<div class="form-text">Archivo guardado: <strong>{{ registro.archivo_simpade }}</strong></div>{% endif %}
+              </div>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset class="border rounded-3 p-3 mb-2 bg-white">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold">Firma del acudiente en pantalla y soporte general</legend>
+          <p class="text-secondary small mb-2">Firma directamente en el recuadro sin tener que imprimir:</p>
+          <div class="canvas-wrap">
+            <canvas id="firmaPad" width="520" height="150"></canvas>
+            <div class="mt-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="limpiarFirmaBtn">Limpiar firma</button>
+            </div>
+          </div>
+
+          <div class="upload-mini">
+            <label for="documento_firma" class="form-label small fw-semibold mb-1">Subir foto o archivo adicional de firma o documento general (PNG, JPG, JPEG, WEBP o PDF)</label>
+            <input id="documento_firma" name="documento_firma" type="file" accept="image/*,.pdf" class="form-control form-control-sm">
+            {% if registro.documento_firma %}<div class="form-text">Archivo general guardado: <strong>{{ registro.documento_firma }}</strong></div>{% endif %}
+          </div>
+        </fieldset>
+
+        <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mt-4">
+          <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Buscar otra tarjeta</a>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-outline-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+            <button type="submit" class="btn btn-primary px-4 fw-semibold">Guardar en base de datos</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="card modern-card p-4">
+      <h2 class="h5 mb-3 noprint">3. Vista previa del formato</h2>
+      <div class="sheet">
+        <h3>INSTITUCIÓN EDUCATIVA BETSABÉ ESPINAL</h3>
+        <div class="c">CONSTANCIA Y DECISIONES DE MATRÍCULA · AÑO 2027 · NIT 901002053-8 · DANE 105088800016</div>
+        <div class="sec">Datos registrados</div>
+        <div>Estudiante: <span class="f" data-sync="nombre_estudiante">{{ registro.nombre_estudiante }}</span> · Tarjeta: <span class="f">{{ registro.tarjeta }}</span></div>
+        <div>Fecha de nacimiento del acudiente: <span class="f">{{ registro.fecha_nac_acudiente }}</span></div>
+        <div>Acudiente: <span class="f" data-sync="acudiente">{{ registro.acudiente }}</span> · C.C.: <span class="f" data-sync="cedula_acudiente">{{ registro.cedula_acudiente or '________________' }}</span></div>
+        {% if fmt.get('grado_2027') or fmt.get('grupo_2027') or fmt.get('eps_nombre') %}
+          <div>Grado / Grupo: <span class="f">{{ fmt.get('grado_2027') or '—' }} / {{ fmt.get('grupo_2027') or '—' }}</span> · EPS: <span class="f">{{ fmt.get('eps_nombre') or '—' }}</span></div>
+        {% endif %}
+
+        <div class="sec">Decisiones de la familia</div>
+        <div>Compromiso: <span class="f" id="prev-compromiso">{{ 'Aceptado' if registro.compromiso in ['si', 'sí', 'Aceptado', 'aceptado'] else ('No aceptado' if registro.compromiso in ['no', 'No aceptado', 'no aceptado'] else 'Pendiente') }}</span></div>
+        <div>PAE: <span class="f" id="prev-pae">{{ 'Sí acepta' if registro.pae in ['si', 'sí', 'Sí', 'Si'] else ('No acepta' if registro.pae in ['no', 'No'] else 'Pendiente') }}</span></div>
+        <div>Uso de imagen: <span class="f" id="prev-imagen">{{ 'Autorizado' if registro.autorizacion_imagen in ['si', 'sí', 'Sí', 'Si'] else ('No autorizado' if registro.autorizacion_imagen in ['no', 'No'] else 'Pendiente') }}</span></div>
+        <div>Estado actual: <span class="f" id="prev-estado">{{ registro.estado or 'Registrada' }}</span></div>
+
+        <div class="sec">Soportes y firma</div>
+        {% if registro.firma_canvas %}
+          <div>Firma digital del acudiente:</div>
+          <img class="firma-img" id="prev-firma-canvas" src="{{ registro.firma_canvas }}" alt="Firma digital del acudiente">
+        {% else %}
+          <img class="firma-img" id="prev-firma-canvas" src="" alt="Firma digital del acudiente" style="display:none;">
+        {% endif %}
+
+        {% for label_doc, campo_doc in [
+          ('Compromiso', registro.archivo_compromiso),
+          ('PAE', registro.archivo_pae),
+          ('Autorización de imagen', registro.archivo_imagen),
+          ('Certificado EPS', registro.archivo_eps),
+          ('SIMPADE / Inscripción', registro.archivo_simpade),
+          ('Documento / Firma general', registro.documento_firma)
+        ] %}
+          {% if campo_doc %}
+            <div class="mt-2">
+              <strong>{{ label_doc }}:</strong>
+              {% if campo_doc.lower().endswith('.pdf') %}
+                <a href="{{ url_for('static', filename='uploads/' ~ campo_doc) }}" target="_blank">Ver PDF ({{ campo_doc }})</a>
+              {% else %}
+                <img class="firma-img" src="{{ url_for('static', filename='uploads/' ~ campo_doc) }}" alt="{{ label_doc }}">
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        <div class="sign">Firma del padre de familia y/o acudiente</div>
+      </div>
+    </div>
+  {% endif %}
+</main>
+
+<script>
+document.addEventListener("input", function (e) {
+  var id = e.target.id;
+  var mirrorKey = e.target.getAttribute("data-mirror");
+  var key = id || mirrorKey;
+  if (!key) return;
+
+  var val = e.target.value;
+  var trimmed = val.trim();
+
+  if (id) {
+    document.querySelectorAll('[data-sync="' + id + '"]').forEach(function (el) {
+      el.textContent = trimmed || "______________________";
+    });
+    document.querySelectorAll('[data-mirror="' + id + '"]').forEach(function (inp) {
+      if (inp !== e.target) inp.value = val;
+    });
+  } else if (mirrorKey) {
+    var mainInp = document.getElementById(mirrorKey);
+    if (mainInp) mainInp.value = val;
+    document.querySelectorAll('[data-sync="' + mirrorKey + '"]').forEach(function (el) {
+      el.textContent = trimmed || "______________________";
+    });
+    document.querySelectorAll('[data-mirror="' + mirrorKey + '"]').forEach(function (inp) {
+      if (inp !== e.target) inp.value = val;
+    });
+  }
+});
+
+document.addEventListener("change", function (e) {
+  var name = e.target.name;
+  if (!name) return;
+  if (name === "compromiso") {
+    var elComp = document.getElementById("prev-compromiso");
+    if (elComp) elComp.textContent = e.target.value === "si" ? "Aceptado" : "No aceptado";
+  } else if (name === "pae") {
+    var elPae = document.getElementById("prev-pae");
+    if (elPae) elPae.textContent = e.target.value === "si" ? "Sí acepta" : "No acepta";
+  } else if (name === "autorizacion_imagen") {
+    var elImg = document.getElementById("prev-imagen");
+    if (elImg) elImg.textContent = e.target.value === "si" ? "Autorizado" : "No autorizado";
+  }
+});
+
+(function () {
+  var canvas = document.getElementById("firmaPad");
+  var inputHidden = document.getElementById("firma_canvas");
+  var prevImg = document.getElementById("prev-firma-canvas");
+  var limpiarBtn = document.getElementById("limpiarFirmaBtn");
+  if (!canvas || !inputHidden) return;
+
+  var ctx = canvas.getContext("2d");
+  ctx.strokeStyle = "#1b2340";
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  if (inputHidden.value && inputHidden.value.startsWith("data:image")) {
+    var imgInicial = new Image();
+    imgInicial.onload = function () {
+      ctx.drawImage(imgInicial, 0, 0, canvas.width, canvas.height);
+    };
+    imgInicial.src = inputHidden.value;
+  }
+
+  var dibujando = false;
+  function getPos(evt) {
+    var rect = canvas.getBoundingClientRect();
+    var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    var scaleX = canvas.width / rect.width;
+    var scaleY = canvas.height / rect.height;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
+  }
+
+  function sincronizarFirma() {
+    var dataUrl = canvas.toDataURL("image/png");
+    inputHidden.value = dataUrl;
+    if (prevImg) {
+      prevImg.src = dataUrl;
+      prevImg.style.display = "block";
+    }
+  }
+
+  function iniciar(evt) {
+    evt.preventDefault();
+    dibujando = true;
+    var pos = getPos(evt);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  }
+
+  function mover(evt) {
+    if (!dibujando) return;
+    evt.preventDefault();
+    var pos = getPos(evt);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+    sincronizarFirma();
+  }
+
+  function terminar() {
+    if (!dibujando) return;
+    dibujando = false;
+    sincronizarFirma();
+  }
+
+  canvas.addEventListener("mousedown", iniciar);
+  canvas.addEventListener("mousemove", mover);
+  window.addEventListener("mouseup", terminar);
+  canvas.addEventListener("touchstart", iniciar, { passive: false });
+  canvas.addEventListener("touchmove", mover, { passive: false });
+  window.addEventListener("touchend", terminar);
+
+  if (limpiarBtn) {
+    limpiarBtn.addEventListener("click", function () {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      inputHidden.value = "";
+      if (prevImg) {
+        prevImg.src = "";
+        prevImg.style.display = "none";
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
